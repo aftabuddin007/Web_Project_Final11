@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BookBazaar</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #2c3e50; text-decoration: none;">
+                    <i class="fas fa-book"></i>
+                    <h1>BookBazaar Admin</h1>
+                </a>
+            </div>
+            
+            <nav class="nav">
+                <a href="index.html">Back to Store</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#books">Manage Books</a>
+                <a href="#orders">Orders</a>
+                <a href="#users">Users</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="admin-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                    <a href="login.html" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Content -->
+    <main class="admin-main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <h2 class="section-title">Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>152</h3>
+                            <p>Total Books</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>47</h3>
+                            <p>Orders Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,234</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>BDT 1,040,140</h3>
+                            <p>Revenue Today</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h3>Recent Activities</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>New book "The Art of Programming" added</span>
+                            <small>2 hours ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Order #1234 completed</span>
+                            <small>3 hours ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>New user registration: john@example.com</span>
+                            <small>5 hours ago</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Books Management Section -->
+            <section id="books" class="admin-section">
+                <h2 class="section-title">Manage Books</h2>
+                <div class="section-controls">
+                    <button class="btn-primary" onclick="openAddBookModal()">
+                        <i class="fas fa-plus"></i> Add New Book
+                    </button>
+                    <div class="search-filter">
+                        <input type="text" placeholder="Search books..." id="bookSearch">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="science">Science</option>
+                            <option value="technology">Technology</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="images/WhatsApp Image 2025-07-15 at 5.51.42 PM.jpeg" alt="Book" class="book-thumb"></td>
+                                <td>ভাই পানি লাগবে</td>
+                                <td>আমিরুল</td>
+                                <td>Business</td>
+                                <td>BDT 2310</td>
+                                <td>15</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editBook(1)"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="deleteBook(1)"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="images/WhatsApp Image 2025-07-15 at 5.51.45 PM.jpeg" alt="Book" class="book-thumb"></td>
+                                <td>আমাজনিয়া</td>
+                                <td>সাইয়েদ রাফি</td>
+                                <td>Technology</td>
+                                <td>BDT 2720</td>
+                                <td>8</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-edit" onclick="editBook(2)"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="deleteBook(2)"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Management Section -->
+            <section id="orders" class="admin-section">
+                <h2 class="section-title">Order Management</h2>
+                <div class="section-controls">
+                    <div class="search-filter">
+                        <input type="text" placeholder="Search orders..." id="orderSearch">
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>John Doe</td>
+                                <td>2024-01-15</td>
+                                <td>3</td>
+                                <td>BDT 7,430</td>
+                                <td><span class="status processing">Processing</span></td>
+                                <td>
+                                    <button class="btn-view" onclick="viewOrder('ORD-001')"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="updateOrderStatus('ORD-001')"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Jane Smith</td>
+                                <td>2024-01-14</td>
+                                <td>2</td>
+                                <td>BDT 5,450</td>
+                                <td><span class="status shipped">Shipped</span></td>
+                                <td>
+                                    <button class="btn-view" onclick="viewOrder('ORD-002')"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="updateOrderStatus('ORD-002')"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Management Section -->
+            <section id="users" class="admin-section">
+                <h2 class="section-title">User Management</h2>
+                <div class="section-controls">
+                    <div class="search-filter">
+                        <input type="text" placeholder="Search users..." id="userSearch">
+                        <select id="roleFilter">
+                            <option value="">All Roles</option>
+                            <option value="customer">Customer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>John Doe</td>
+                                <td>john@example.com</td>
+                                <td>Customer</td>
+                                <td>2024-01-10</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-view" onclick="viewUser(1)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="editUser(1)"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="deleteUser(1)"><i class="fas fa-ban"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Jane Smith</td>
+                                <td>jane@example.com</td>
+                                <td>Customer</td>
+                                <td>2024-01-08</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-view" onclick="viewUser(2)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-edit" onclick="editUser(2)"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-delete" onclick="deleteUser(2)"><i class="fas fa-ban"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Book</h3>
+                <span class="close" onclick="closeAddBookModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addBookForm">
+                    <div class="form-group">
+                        <label for="bookTitle">Title</label>
+                        <input type="text" id="bookTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">Author</label>
+                        <input type="text" id="bookAuthor" name="author" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookCategory">Category</label>
+                        <select id="bookCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="non-fiction">Non-Fiction</option>
+                            <option value="science">Science</option>
+                            <option value="technology">Technology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPrice">Price</label>
+                        <input type="number" id="bookPrice" name="price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookStock">Stock</label>
+                        <input type="number" id="bookStock" name="stock" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookImage">Book Image</label>
+                        <input type="file" id="bookImage" name="image" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">Description</label>
+                        <textarea id="bookDescription" name="description" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeAddBookModal()">Cancel</button>
+                <button type="submit" form="addBookForm" class="btn-primary">Add Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+    <script>
+        // Check authentication on page load
+        if (sessionStorage.getItem('adminAuthenticated') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+        
+        // Logout functionality
+        function adminLogout() {
+            sessionStorage.removeItem('adminAuthenticated');
+            window.location.href = 'admin-login.html';
+        }
+        
+        // Update logout button
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    adminLogout();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
